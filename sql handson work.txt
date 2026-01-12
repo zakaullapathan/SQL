@@ -1,0 +1,407 @@
+create database april25_batch;
+show databases;
+use april25_batch;
+drop database april25_batch;
+
+-- Commenting in SQL
+-- , # ==> Single line comment
+/*
+=> Multi line comment
+ */ 
+-- Datatypes in SQL 
+
+-- Create Table
+create table user(
+Name varchar(40) ,Age int ,City varchar(40)
+);
+
+-- Insert values into Table
+insert into user(Name,Age,City) values('John',21,'Pune');
+
+insert into user values ('Victor',22,'Mumbai');
+
+select * from user;
+select name,city from user;
+
+-------------------------------------------------------------
+
+use april25_batch; 
+SET SQL_SAFE_UPDATES = 0;
+-- ORDER BY desc and asc
+select * from 50_startups;
+select * from 50_startups order by rnd desc;
+select * from 50_startups order by rnd asc;
+
+desc 50_startups;
+
+-- Scenario1: Find the 7th largest value
+select * from it_employees;
+select * from 50_startups;
+select rnd from 50_startups order by rnd desc limit 6,1;
+
+-- Scenario2: First 5 lowest rnd value
+
+select rnd from 50_startups order by rnd asc limit 5;
+
+-- Scenario3: Show me names and salary of top 3 highest salaried peoples
+select * from emp_data;
+select fname,lname,salary from emp_data order by salary desc limit 3;
+
+-- Alias
+select empid,concat(fname,'-',lname) as Name from emp_data;
+
+-- JOINS in SQL
+select * from customers_100;
+select * from dept;
+select * from emp_2;
+
+create table customers(customer_id int , customer_name varchar(50));
+insert into customers values
+(1,'Alice'),(2,'Bob'),(3,'Charlie'),(4,'David');
+
+create table orders1(order_id int , customer_id int,
+order_cost int);
+insert into orders1 values
+(101,1,250),(102,2,450),(103,1,150),(104,5,300);
+
+select * from customers;
+select * from orders1;
+select * from dept;
+select * from emp_2;
+
+-- 1.Inner Join
+select dept.dname , emp_2.fn,emp_2.ln,emp_2.did,dept.dept_id
+from dept inner join emp_2 on 
+dept.dept_id = emp_2.did;
+
+-- 2.Left Join
+select dept.dname , emp_2.fn,emp_2.ln,emp_2.did,dept.dept_id
+from dept left join emp_2 on 
+dept.dept_id = emp_2.did;
+
+-- 3. Right Join
+select dept.dname , emp_2.fn,emp_2.ln,emp_2.did,dept.dept_id
+from dept right join emp_2 on 
+dept.dept_id = emp_2.did;
+
+-- 4.Full Join
+select dept.dname , emp_2.fn,emp_2.ln,emp_2.did,dept.dept_id
+from dept left join emp_2 on 
+dept.dept_id = emp_2.did
+union
+select dept.dname , emp_2.fn,emp_2.ln,emp_2.did,dept.dept_id
+from dept right join emp_2 on 
+dept.dept_id = emp_2.did;
+
+-- 5.Cross Join
+select dept.dname , emp_2.fn , emp_2.did from dept cross join emp_2;
+
+-- 6. Self Join
+select fname,lname,mgr_id,empid from emp_data;
+select * from customers_100;
+
+select e1.Fname , e2.lname , e2.mgr_id from emp_data e1 inner join
+emp_data e2 on e1.empid  = e2.mgr_id;
+
+-- GROUP BY
+select * from emp_data;
+select * from it_employees;
+select * from cars93;
+
+select manufacturer,max(price) as Max_Price from cars93 
+group by manufacturer;
+
+select manufacturer,min(price) as Min_Price from cars93 
+group by manufacturer;
+
+select manufacturer,sum(price) as Total_Price from cars93 
+group by manufacturer;
+
+-------------------------------------------------------------------------------
+
+use April25_batch;
+create table users(
+user_id int primary key,
+name varchar(50) not null,
+email varchar(50) not null
+);
+insert into users(user_id,name,email) values(1,'John Doe','j@gmail.com');
+select * from users;
+
+create table Users1(
+user_id int primary key,
+name varchar(50),
+email varchar(50) unique);
+
+insert into users1(user_id,name,email) values(1,'John Doe','j@gmail.com');
+insert into users1(user_id,name,email) 
+values(2,'Ronny Doe','r@gmail.com');
+insert into users1(user_id,name,email) 
+values(999,'Raj Doe','raj@gmail.com');
+
+create table Product(
+product_id int primary key,
+product_name varchar(50),
+price decimal(10,2));
+
+insert into product(product_id,product_name,price)
+values(1,'Laptop',40000);
+
+insert into product(product_id,product_name,price)
+values(2,'Tab',60000);
+
+insert into product(product_id,product_name,price)
+values(12,'Mobile',80000);
+select * from product;
+
+-- Foreign Key
+create table orders(
+order_id int primary key,
+user_id int, product_id int,
+foreign key(user_id) references Users1(user_id),
+foreign key(product_id) references Product(product_id)
+);
+
+insert into orders(order_id,user_id,product_id)
+values(1,999,12);
+
+-- 5.Check constraint
+create table Products1(product_id int primary key,
+product_name varchar(50),
+price decimal(10,2) check(price > 0));
+insert into products1 values(1,'PS-5',-2);
+
+-- 6.Default constarints
+create table orders1(
+order_id int primary key,
+user_id int, product_id int,
+status varchar(50) default 'Pending'
+);
+
+insert into orders1(order_id,user_id,product_id) values(1,2,3);
+select * from orders1;
+
+-- Having Clause
+create table sales(
+sale_id int primary key,
+customer_name varchar(50),
+product_name varchar(50),
+quantity int,
+sales_amount decimal(10,2),
+sale_date date
+);
+insert into sales values
+(1,'Akash','Laptop',1,50000,'2024-01-10'),
+(2,'Priya','Mobile',2,250000,'2024-02-05'),
+(3,'Ravi','Mouse',3,1500,'2024-03-15'),
+(4,'Akash','Keyboard',2,3000,'2024-04-01'),
+(5,'Priya','Tablet',1,15000,'2024-05-05'),
+(6,'Ravi','Monitor',1,8000,'2024-05-10'),
+(7,'Sana','Laptop',1,4500,'2024-02-20'),
+(8,'Akash','Headphones',2,4000,'2024-03-25'),
+(9,'Priya','Charger',1,1000,'2024-01-30'),
+(10,'Sana','Mouse',2,2000,'2024-03-05')
+;
+select * from sales;
+
+select * from sales where sale_date >= '2024-03-01';
+
+select customer_name , sum(sales_amount) as Total_sales from sales
+where sale_date >= '2024-01-01' group by customer_name
+having sum(sales_amount) > 1000 order by total_sales asc ;
+
+--------------------------------------------------------------------------
+
+
+use april25_batch; 
+SET SQL_SAFE_UPDATES = 0;
+-- view 
+select * from cars93;
+select model,type,price from cars93;
+
+create view ny_startup_details as
+select rnd,state,profit from 50_startups where
+state = 'New York';
+
+show create view ny_startup_details ;
+select * from ny_startup_details;
+drop view ny_startup_details;
+
+select * from user;
+CREATE TABLE customers1 (
+  customer_id INT PRIMARY KEY,
+  first_name VARCHAR(50),
+  last_name VARCHAR(50),
+  city VARCHAR(50),
+  phone VARCHAR(15),
+  email VARCHAR(100),
+  registration_date DATE
+);
+
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  customer_id INT,
+  amount DECIMAL(10,2),
+  order_date DATE,
+  status VARCHAR(20),
+  delivery_date DATE,
+  FOREIGN KEY (customer_id) REFERENCES customers1(customer_id)
+);
+
+INSERT INTO customers1 VALUES
+(1, 'Rahul', 'Mehta', 'Mumbai', NULL, 'rahul@gmail.com', '2023-01-05'),
+(2, 'Sneha', 'Kumar', 'Pune', '9999988888', 'sneha@yahoo.com', '2022-12-01'),
+(3, 'Amit', 'Patil', 'Delhi', '8888877777', 'amit@gmail.com', '2023-03-15');
+
+INSERT INTO orders VALUES
+(1001, 1, 1200, '2023-03-10', 'Shipped', '2023-03-15'),
+(1002, 2, 750, '2023-04-01', 'Pending', NULL),
+(1003, 1, 650, '2023-05-05', 'Processing', '2023-05-08');
+
+select * from customers1;
+select * from orders;
+
+create view customer_order_Details as
+select 
+c.first_name as Name ,
+c.email ,
+o.amount,
+o.status
+from customers1 c  join 
+orders o on c.customer_id = o.customer_id;
+
+select * from customer_order_Details;
+
+-- UNION
+select * from 31_startups
+union
+select * from 50_startups ;
+
+select fn from emp_2
+union
+select dname from dept ;
+
+-- UNION ALL
+select order_id,customer_id,amount,status from orders
+union all
+select customer_id as cid,first_name as fn,
+email as mail ,city as cityName from customers1; 
+
+select dname as Dept_name from dept  
+union all
+select fn as First_name from emp_2;
+
+-- SQL INDEX
+select * from 50_startups;
+create index rnd_index on 50_startups(rnd);
+select * from 50_startups;
+show indexes from 50_startups;
+drop index rnd_index on 50_startups;
+show indexes from orders;
+select * from orders;
+
+------------------------------------------------------------------
+
+-- string method
+select * from customers1;
+select concat(upper(first_name),'-',lower(last_name)) as Name from customers1;
+
+-- substr()
+select first_name,substr(first_name,2,4) from customers1;
+
+-- replace 
+select last_name,replace(last_name,'a','@') from customers1;
+
+-- INSTR()
+select last_name ,instr(last_name,'a') from customers1;
+
+select * from dept;
+-- char length()
+select first_name , char_length(first_name) as char_length from customers1;
+-- TRIM
+select dname, trim(dname) as Trim_Dname from dept;
+select dname, ltrim(dname) as Trim_Dname from dept;
+select dname, rtrim(dname) as Trim_Dname from dept;
+
+-- left / right
+select * from it_employees;
+select name,left(name,4) as left_data from it_employees;
+select name,right(name,5) as right_data from it_employees;
+
+select first_name,last_name,concat_ws('-',first_name,last_name) 
+from customers1;
+select * from customers1;
+select format(1897.7484937,2);
+
+=---------------------------------------------------------------------------
+
+use april25_batch; 
+SET SQL_SAFE_UPDATES = 0;
+
+-- subquery
+select * from emp_data;
+
+select fname,lname,salary,loc from emp_data
+where loc in (select loc from emp_data where loc = 'chicago' );
+select * from cars93;
+
+select model,type,price,airbags 
+from (select * from cars93 where price >= 200) as Prices;
+
+select sum(price) from (select price from cars93 where price <200) as Total_Price;
+
+select model,price,(select type from cars93 where type = 'small')
+as car_type from cars93;
+
+select model,price,(select type from cars93 where type = 'small' limit 1)
+as car_type from cars93;
+ select * from cars93;
+
+-- DATE FUNCTION
+select current_date();
+select curdate();
+
+select current_time();
+select curtime();
+
+select now();
+select date(now());
+select time(now());
+
+select year(now());
+select month(now());
+select day(now());
+select hour(now());
+select minute(now());
+select second(now());
+
+select date_format(now() , '%W %D %M %Y');
+select date_format(now(), '%H %i %s');
+select * from airpass_sql;
+select * from customers_100;
+select * from orders;
+
+select delivery_date, adddate(delivery_date, interval 4 day) as 
+Added_date from orders;
+select delivery_date, subdate(delivery_date, interval 4 day) as 
+Sub_date from orders;
+
+select delivery_date, date_add(delivery_date, interval 3 month) as 
+Added_month from orders;
+
+select delivery_date, date_sub(delivery_date, interval 3 month) as 
+sub_month from orders;
+
+select delivery_date, date_sub(delivery_date, interval 3 year) as 
+sub_year from orders;
+select delivery_date, date_add(delivery_date, interval 3 year) as 
+add_year from orders;
+
+select datediff('2026-03-15','2023-03-15');
+
+select makedate(2024 , 220);
+select makedate(2024 , 35);
+select last_day('2024-03-04');
+select weekday('2024-03-12');
+select dayofweek('2024-03-04');
+select dayname('2024-03-04');
